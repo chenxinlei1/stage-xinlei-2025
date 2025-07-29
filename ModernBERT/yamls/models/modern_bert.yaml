@@ -1,0 +1,82 @@
+seed: 42
+global_train_batch_size: 32
+device_train_microbatch_size: 32
+
+# Trainer核心配置
+max_duration: 3ep
+eval_interval: 1000
+save_interval: 1000
+log_to_console: true
+progress_bar: true
+console_log_interval: 100
+precision: amp_fp16      # 可选值: fp32 / amp_fp16
+save_folder: ./checkpoints
+save_num_checkpoints_to_keep: 3
+save_overwrite: false
+load_path: null
+load_weights_only: false
+python_log_level: INFO
+autoresume: false
+fsdp_config: null
+compile_config: null
+
+model:
+  name: mosaic_bert
+  pretrained_model_name: null
+  model_config:
+    normalization: layernorm
+    hidden_act: gelu
+    position_embed: alibi
+    mlp: residual_glu
+    vocab_size: 32733
+    hidden_size: 768
+    intermediate_size: 3072
+    num_attention_heads: 12
+    num_hidden_layers: 12
+    max_position_embeddings: 512
+
+tokenizer:
+  name_or_path: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
+  use_fast: true
+
+train_loader:
+  name: text
+  dataset:
+    local: ../dataset/Twenty-Four-Histories/mds/train
+    tokenizer_name: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
+    max_seq_len: 512
+    mlm_probability: 0.15
+    streaming: false
+  batch_size: 32
+  shuffle: true
+  drop_last: true
+  num_workers: 4
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: true
+
+eval_loader:
+  name: text
+  dataset:
+    local: ../dataset/Twenty-Four-Histories/mds/valid
+    tokenizer_name: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
+    max_seq_len: 512
+    streaming: false
+  batch_size: 32
+  drop_last: false
+  num_workers: 2
+  prefetch_factor: 2
+  pin_memory: true
+  persistent_workers: false
+
+optimizer:
+  name: adamw
+  lr: 5.0e-05
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+
+scheduler:
+  name: linear_decay_with_warmup
+  t_warmup: 1000ba
+  alpha_f: 0.0
