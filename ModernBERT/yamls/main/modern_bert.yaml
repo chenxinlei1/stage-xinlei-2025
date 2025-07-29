@@ -8,7 +8,7 @@ save_interval: 1000
 log_to_console: true
 progress_bar: true
 console_log_interval: 100
-precision: amp_fp16
+precision: amp_fp16      #fp32 / amp_fp16
 save_folder: ./checkpoints
 save_num_checkpoints_to_keep: 3
 save_overwrite: false
@@ -19,24 +19,20 @@ autoresume: false
 fsdp_config: null
 compile_config: null
 
-
 model:
-  type: modern_bert
+  name: mosaic_bert
   pretrained_model_name: null
-  config:
+  model_config:
+    normalization: layernorm
+    hidden_act: gelu
+    position_embed: alibi
+    mlp: residual_glu
     vocab_size: 32733
     hidden_size: 768
     intermediate_size: 3072
     num_attention_heads: 12
     num_hidden_layers: 12
     max_position_embeddings: 512
-
-    hidden_act: silu
-    normalization: rmsnorm
-    mlp: swiglu
-    position_embedding_type: alibi
-    share_input_output_embedding: true
-    prenorm: true
 
 tokenizer:
   name_or_path: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
@@ -45,7 +41,7 @@ tokenizer:
 train_loader:
   name: text
   dataset:
-    local: ../dataset/Twenty-Four-Histories/mds/train
+    local: ../dataset/daizhigev20/mds/train
     tokenizer_name: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
     max_seq_len: 512
     mlm_probability: 0.15
@@ -61,7 +57,7 @@ train_loader:
 eval_loader:
   name: text
   dataset:
-    local: ../dataset/Twenty-Four-Histories/mds/valid
+    local: ../dataset/daizhigev20/mds/valid
     tokenizer_name: ../tokenizer/guwen_tokenizer_bpe_space/hf_tokenizer
     max_seq_len: 512
     streaming: false
