@@ -24,7 +24,9 @@ python merge_txt.py
 Le tokenizer est construit en deux étapes :
 
 2.1 Génération de la table des variantes (TSV) à partir de Unihan_Variants.txt
+
 Script : `gen_variants_tsv.py`
+
 Commande :
 ```
 python gen_variants_tsv.py \
@@ -34,7 +36,10 @@ python gen_variants_tsv.py \
 
 2.2 
 Entraînement du tokenizer avec prise en compte des variantes
+
 Script : `tokenizer2.py`
+
+Commande : 
 ```
 python tokenizer2.py \
   --corpus ../dataset/daizhigev20/merged_daizhige.txt \
