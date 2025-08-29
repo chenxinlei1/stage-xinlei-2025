@@ -21,26 +21,32 @@ python merge_txt.py
 
 ### 2. Construction du tokenizer
 
-Le tokenizer est basé sur l’algorithme BPE avec des options de prétraitement pour le chinois traditionnel, notamment :
-- Conversion via OpenCC
-- Normalisation des variantes via Unihan
+Le tokenizer est construit en deux étapes :
 
-2.1 Script
-
-Fichier : `tokenizer.py`
-
-Commande: 
+2.1 Génération de la table des variantes (TSV) à partir de Unihan_Variants.txt
+Script : `gen_variants_tsv.py`
+Commande :
 ```
-python3 tokenizer.py \
-  --corpus ../dataset/daizhigev20/daizhige_corpus.txt \
-  --out_dir ../tokenizer/guwen_tokenizer_bpe_space \
-  --vocab_size 80000 \
-  --min_freq 2 \
-  --use_opencc \
-  --use_unihan \
-  --unihan_file ../dataset/Unihan/Unihan_Variants.txt
+python gen_variants_tsv.py \
+  --unihan ../dataset/Unihan/Unihan_Variants.txt \
+  --out ../dataset/variants.tsv
 ```
 
+2.2 
+Entraînement du tokenizer avec prise en compte des variantes
+Script : `tokenizer2.py`
+```
+python tokenizer2.py \
+  --corpus ../dataset/daizhigev20/merged_daizhige.txt \
+  --out_dir ../tokenizer/guwen_tokenizer \
+  --variants ../dataset/variants.tsv
+```
+
+À la fin, deux sorties sont disponibles :
+
+`guwen_char_tokenizer.json` (format brut de HuggingFace tokenizers)
+
+`hf_tokenizer/` (format compatible avec transformers)
 
 ### 3. Préparation des données pour l’entraînement
 
