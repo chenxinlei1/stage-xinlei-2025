@@ -34,6 +34,9 @@ python gen_variants_tsv.py \
   --out ../dataset/variants.tsv
 ```
 
+Sortie :
+`variant.tsv`
+
 2.2 
 Entraînement du tokenizer avec prise en compte des variantes
 
@@ -52,6 +55,40 @@ python tokenizer2.py \
 `guwen_char_tokenizer.json` (format brut de HuggingFace tokenizers)
 
 `hf_tokenizer/` (format compatible avec transformers)
+
+2.3
+Tokenizer par décomposition
+
+Cette variante construit le tokenizer à partir de composants graphiques (https://github.com/cjkvi/cjkvi-ids/blob/master/ids.txt)
+
+Script : `convert_ids_to_tsv.py`
+
+Sorite : `decomposition.tsv`
+
+Pré-traitement + décomposition : `decompose_corpus.py` — normalise (NFKC), supprime les blancs, applique la table des variantes (TSV) et remplace chaque caractère par sa séquence de composants
+
+Command :
+
+```
+python -u decompose_corpus.py \
+  --input ../dataset/daizhigev20/merged_daizhige.txt \
+  --variants ../dataset/variants.tsv \
+  --decomp ../dataset/cjkvi-ids/decomposition.tsv \
+  --output ../dataset/daizhigev20/merged_daizhige.decomp.txt
+```
+
+Entraînement BPE sur le corpus décomposé : `train_decomp_tokenizer.py`
+
+Command :
+
+```
+python train_decomp_tokenizer.py \
+  --corpus ../dataset/daizhigev20/merged_daizhige.decomp.txt \
+  --out_dir ../tokenizer/guwen_decomp_bpe \
+  --vocab_size 80000 \
+  --min_freq 2
+```
+
 
 ### 3. Préparation des données pour l’entraînement
 
