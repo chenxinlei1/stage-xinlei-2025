@@ -1,10 +1,10 @@
-# decompose_corpus_fast_min.py
-# 用法：
-#   python -u decompose_corpus_fast_min.py \
+# decompose_corpus.py
+# Utilisation：
+#   python -u decompose_corpus.py \
 #     --input ../dataset/daizhigev20/merged_daizhige.txt \
 #     --variants ../dataset/variants.tsv \
 #     --decomp ../dataset/cjkvi-ids/decomposition.tsv \
-#     --output ../dataset/daizhigev20/merged_daizhige.decomp.txt
+#     --output ../dataset/daizhigev20/merged_daizhige_decomp.txt
 
 import argparse, csv, os, re, unicodedata
 from tqdm.auto import tqdm
@@ -50,16 +50,12 @@ def fast_normalize(s, translate_table):
     return s.translate(translate_table) if translate_table else s
 
 def decompose_line(s, decomp):
-    out = []
-    append = out.append
+    words = []
     for c in s:
         parts = decomp.get(c)
-        if parts:
-            out.extend(parts)
-        else:
-            append(c)
-        append(" ")
-    return " ".join(p for p in out if p.strip())
+        words.append("".join(parts) if parts else c)
+    return " ".join(words)
+
 
 def main():
     ap = argparse.ArgumentParser()

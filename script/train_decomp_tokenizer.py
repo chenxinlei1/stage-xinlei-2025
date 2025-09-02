@@ -1,6 +1,6 @@
 # train_decomp_tokenizer.py
 #   python train_decomp_tokenizer.py \
-#     --corpus ../dataset/daizhigev20/merged_daizhige.decomp.txt \
+#     --corpus ../dataset/daizhigev20/merged_daizhige_decomp.txt \
 #     --out_dir ../tokenizer/guwen_decomp_bpe \
 #     --vocab_size 80000 \
 #     --min_freq 2
