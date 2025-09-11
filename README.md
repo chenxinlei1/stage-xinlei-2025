@@ -134,3 +134,12 @@ Se placer dans le répertoire ModernBERT et exécuter la commande suivante :
 ```
 composer main.py yamls/main/modern_bert.yaml
 ```
+
+### 6. Tester le modèle (tokenizer basique)
+
+Script: ModernBert/scripts/test_model.py
+
+Commandes: 
+```
+PYTHONPATH=$(pwd) python scripts/test_model.py   --ckpt ./modern-bert-base-uncased/ckpt/latest-rank0.pt   --tokenizer ../tokenizer2/guwen_tokenizer_char/hf_tokenizer
+```
