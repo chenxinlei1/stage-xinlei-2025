@@ -177,10 +177,14 @@ def build_callback(name, kwargs):
     else:
         raise ValueError(f"Not sure how to build callback: {name}")
 
+from composer.loggers import TensorboardLogger
 
-def build_logger(name, kwargs):
-    if name == "wandb":
-        return WandBLogger(**kwargs)
+def build_logger(name: str, logger_cfg: dict):
+    # if name == "wandb":
+    #     return WandBLogger(**kwargs)
+    if name in ("tb", "tensorboard", "tensorboard_logger"):
+        log_dir = logger_cfg.get("log_dir", "./logs")
+        return TensorboardLogger(log_dir=log_dir)
     else:
         raise ValueError(f"Not sure how to build logger: {name}")
 
