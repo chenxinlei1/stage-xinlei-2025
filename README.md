@@ -69,8 +69,7 @@ python gen_variants_tsv.py \
 Sortie :
 `variant.tsv`
 
-2. 
-Entraînement du tokenizer avec prise en compte des variantes
+2. Entraînement du tokenizer avec prise en compte des variantes
 
 Script : `tokenizer2.py`
 
@@ -88,8 +87,7 @@ python tokenizer2.py \
 
 `hf_tokenizer/` (format compatible avec transformers)
 
-3.
-Tokenizer par décomposition
+3.Tokenizer par décomposition
 
 Cette variante construit le tokenizer à partir de composants graphiques (https://github.com/cjkvi/cjkvi-ids/blob/master/ids.txt)
 
@@ -176,11 +174,4 @@ composer main.py yamls/main/modern_bert_medium.yaml
 
 ```
 
-### 6. Tester le modèle (tokenizer basique)
 
-Script: ModernBert/scripts/test_model.py
-
-Commandes: 
-```
-PYTHONPATH=$(pwd) python scripts/test_model.py   --ckpt ./modern-bert-base-uncased/ckpt/latest-rank0.pt   --tokenizer ../tokenizer2/guwen_tokenizer_char/hf_tokenizer
-```
