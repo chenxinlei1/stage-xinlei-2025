@@ -21,9 +21,41 @@ python merge_txt.py
 
 ### 2. Construction du tokenizer
 
+### Tokenizer basique
+
+Tokenizer basique
+
+Chemin du tokenizer basique :
+```
+tokenizer/guwen_tokenizer_basique
+```
+
+Procédure en deux étapes :
+1. Script `tokenizer_basique.py`
+
+Commande :
+```
+python tokenizer_basique.py \
+  --corpus ../dataset/daizhigev20/merged_daizhige.txt \
+  --out_dir ../tokenizer/guwen_tokenizer_basique
+```
+
+Ajustement du vocabulaire à un multiple de 64 :
+
+2. Script : `pad_vocab_to_multiple.py`
+
+Commandes : 
+```
+python pad_vocab_to_multiple.py --tok_dir ../tokenizer/guwen_tokenizer_basique/hf_tokenizer
+```
+
+
+
+### Tokenizer + variantes
+
 Le tokenizer est construit en deux étapes :
 
-2.1 Génération de la table des variantes (TSV) à partir de Unihan_Variants.txt
+1. Génération de la table des variantes (TSV) à partir de Unihan_Variants.txt
 
 Script : `gen_variants_tsv.py`
 
@@ -37,7 +69,7 @@ python gen_variants_tsv.py \
 Sortie :
 `variant.tsv`
 
-2.2 
+2. 
 Entraînement du tokenizer avec prise en compte des variantes
 
 Script : `tokenizer2.py`
@@ -56,7 +88,7 @@ python tokenizer2.py \
 
 `hf_tokenizer/` (format compatible avec transformers)
 
-2.3
+3.
 Tokenizer par décomposition
 
 Cette variante construit le tokenizer à partir de composants graphiques (https://github.com/cjkvi/cjkvi-ids/blob/master/ids.txt)
@@ -125,14 +157,23 @@ Créer un fichier de configuration YAML pour Composer.
 
 4.1 Chemin du fichier
 
-Placer le fichier `modern_bert.yaml` dans :
-ModernBERT/yamls/main/modern_bert.yaml
+Placer les fichiers `modern_bert.yaml`, `modern_bert_small.yaml`, `modern_bert_medium.yaml` dans :
+ModernBERT/yamls/main/
 
-### 5. Lancement de l’entraînement
+5. Lancement de l’entraînement
 
-Se placer dans le répertoire ModernBERT et exécuter la commande suivante :
+Placez-vous dans le répertoire ModernBERT et exécutez l’une des commandes suivantes selon la taille du modèle souhaitée :
+
+Petit modèle :
 ```
-composer main.py yamls/main/modern_bert.yaml
+composer main.py yamls/main/modern_bert_small.yaml
+
+```
+
+Modèle moyen :
+```
+composer main.py yamls/main/modern_bert_medium.yaml
+
 ```
 
 ### 6. Tester le modèle (tokenizer basique)
