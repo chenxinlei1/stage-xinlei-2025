@@ -1,8 +1,9 @@
 """
 Usage:
-    python tokenizer_basique.py   
-        --corpus ../dataset/daizhigev20/merged_daizhige.txt   
-        --out_dir ../tokenizer2/guwen_tokenizer_char
+python tokenizer_basique.py \
+  --corpus ../dataset/daizhigev20/merged_daizhige.txt \
+  --out_dir ../tokenizer/guwen_tokenizer_basique
+
 """
 
 import argparse
