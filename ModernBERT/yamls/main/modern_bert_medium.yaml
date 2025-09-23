@@ -113,7 +113,7 @@ algorithms:
 # (Optional) W&B logging
 loggers:
   tensorboard: 
-    log_dir: ./logs/modern-bert-base-uncased-m
+    log_dir: log_dir: ./logs/medium/${run_name}
 #   wandb:
 #     project:      # Fill this in
 #     entity:      # Fill this in
@@ -121,7 +121,7 @@ loggers:
 # (Optional) Checkpoint to local filesystem or remote object store
 save_interval: 2000ba
 save_num_checkpoints_to_keep: 2  # Important, this cleans up checkpoints saved to DISK
-save_folder: ./{run_name}/ckpt
+save_folder: ./${run_name}/ckpt
 
 # (Optional) Load from local filesystem or remote object store to
 # start from an existing model checkpoint;
