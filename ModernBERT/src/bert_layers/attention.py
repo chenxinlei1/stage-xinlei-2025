@@ -47,12 +47,18 @@ except ImportError:
     pass
 
 try:
+    # 尝试从 flash-attn 导入（如果有）
     from flash_attn.layers.rotary import RotaryEmbedding  # type: ignore
     from .rotary import UnpaddedRotaryEmbedding  # type: ignore
-
 except ImportError:
-    RotaryEmbedding = None
-    UnpaddedRotaryEmbedding = None
+    try:
+        # 否则从 rotary-embedding-torch 导入
+        from rotary_embedding_torch import RotaryEmbedding as UnpaddedRotaryEmbedding
+        RotaryEmbedding = UnpaddedRotaryEmbedding
+    except ImportError:
+        RotaryEmbedding = None
+        UnpaddedRotaryEmbedding = None
+
 
 logger = logging.getLogger(__name__)
 
@@ -761,12 +767,15 @@ class FlexBertUnpadRopeAttention(FlexBertAttentionBase):
                 rotary_dim = config.local_attn_rotary_emb_dim
 
         assert UnpaddedRotaryEmbedding is not None, "rotary_emb is not installed"
-        self.rotary_emb = UnpaddedRotaryEmbedding(
-            dim=rotary_dim,
-            base=rotary_base,
-            scale_base=config.rotary_emb_scale_base,  # If scale_base is not None, this implements XPos (Sun et al., https://arxiv.org/abs/2212.10554).
-            interleaved=config.rotary_emb_interleaved,
-        )
+        try:
+            self.rotary_emb = UnpaddedRotaryEmbedding(
+                dim=rotary_dim,
+                freqs_for='lang',
+            )
+        except TypeError:
+            # rotary-embedding-torch 版本不支持 freqs_for 参数
+            self.rotary_emb = UnpaddedRotaryEmbedding(rotary_dim)
+
 
         self.use_fa2 = config.use_fa2
         # flash attention 3 only supports global attention

@@ -177,12 +177,10 @@ def build_callback(name, kwargs):
     else:
         raise ValueError(f"Not sure how to build callback: {name}")
 
-from composer.loggers import TensorboardLogger
 
 def build_logger(name: str, logger_cfg: dict):
-    # if name == "wandb":
-    #     return WandBLogger(**kwargs)
     if name in ("tb", "tensorboard", "tensorboard_logger"):
+        from composer.loggers import TensorboardLogger  # ← 放在函数里
         log_dir = logger_cfg.get("log_dir", "./logs")
         return TensorboardLogger(log_dir=log_dir)
     else:
@@ -466,7 +464,7 @@ def main(cfg: DictConfig, return_trainer: bool = False, do_train: bool = True) -
         load_weights_only=cfg.get("load_weights_only", False),
         python_log_level=cfg.get("python_log_level", None),
         autoresume=cfg.get("autoresume", None),
-        fsdp_config=cfg.get("fsdp_config", None),
+        # fsdp_config=cfg.get("fsdp_config", None),
         compile_config=cfg.get("compile_config", None),
     )
 
