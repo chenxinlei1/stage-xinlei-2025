@@ -46,7 +46,7 @@ def update_config(
         "eos_token_id": eos_token_id,
         "global_attn_every_n_layers": source_config["global_attn_every_n_layers"],
         "global_rope_theta": source_config["rotary_emb_base"],
-        "gradient_checkpointing": source_config["gradient_checkpointing"],
+        "gradient_checkpointing": source_config.get("gradient_checkpointing", False),
         "hidden_activation": source_config["hidden_act"],
         "hidden_size": source_config["hidden_size"],
         "initializer_cutoff_factor": source_config["init_cutoff_factor"],
